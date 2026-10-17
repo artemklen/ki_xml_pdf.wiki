@@ -1,4 +1,4 @@
-### [ki_xml_pdf overview](overview)
+### [ki_xml_pdf](overview)
   - [Architecture](overview--architecture)
   - [Getting started](overview--getting-started)
   - [Glossary](overview--glossary)
@@ -17,7 +17,7 @@
 
 ---
 
-### [How to contribute](how-to-contribute)
+### [Contributing](how-to-contribute)
   - [Development workflow](how-to-contribute--development-workflow)
   - [Testing](how-to-contribute--testing)
   - [Debugging](how-to-contribute--debugging)
@@ -30,8 +30,8 @@
   - [Conversion pipeline](systems--conversion-pipeline)
   - [XML parser](systems--xml-parser)
   - [Layout and fonts](systems--layout-and-fonts)
+  - [Geometry](systems--geometry)
   - [PDF writer](systems--pdf-writer)
-  - [Page sink](systems--page-sink)
 
 ---
 
@@ -42,6 +42,8 @@
   - [Custom mappers](features--custom-mappers)
   - [Streaming I/O](features--streaming-io)
   - [Atomic output](features--atomic-output)
+  - [Page geometry](features--page-geometry)
+  - [Document information](features--document-information)
   - [Resource limits](features--resource-limits)
   - [Packaging](features--packaging)
 
@@ -52,7 +54,7 @@
 
 ---
 
-[Release and distribution](deployment)
+[Distribution and releases](deployment)
 
 ---
 

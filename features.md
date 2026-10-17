@@ -1,16 +1,29 @@
 # Features
 
-User-visible capabilities of ki_xml_pdf: the CLI, the two built-in profiles, custom schemas, and the streaming, publication, quota and packaging behavior behind them.
+ki_xml_pdf 0.3.0 renders sequential XML text reports with bounded converter state on 64-bit Linux/glibc. These pages describe user-facing behavior; the [systems pages](systems) explain its implementation.
 
-| Page | Summary |
+| Page | Use it for |
 | --- | --- |
-| [CLI](features--cli) | `xml2pdf` options, stdin/stdout streams, signals, exit codes and which API each mode uses |
-| [records-v1](features--records-v1) | The default diagnostic profile: element names, attributes and text with the whitespace and `xml:space` rules |
-| [report-v1](features--report-v1) | The report profile: grammar, validation messages, record selection, Russian labels and counters |
-| [Custom mappers](features--custom-mappers) | Writing a `KiOptions.map` callback with fixed state, borrowed event pointers and byte-offset diagnostics |
-| [Streaming I/O](features--streaming-io) | `read_bytes` and `write_bytes` callbacks, short reads, and the stdin/stdout pipelines |
-| [Atomic output](features--atomic-output) | Temporary file, fsync and rename publication, and what survives a failure |
-| [Resource limits](features--resource-limits) | Page, output-byte and spool quotas, parser bounds and the RSS gate |
-| [Packaging](features--packaging) | Make and CMake installs, CMake and pkg-config discovery, the compiled font path and `DESTDIR` |
+| [CLI](features--cli) | Options, pipelines, signals and exit codes |
+| [records-v1](features--records-v1) | Default diagnostic rendering of element names, attributes and text |
+| [report-v1](features--report-v1) | Report grammar, field labels, explicit selection and totals |
+| [Custom mappers](features--custom-mappers) | Adapting an application-owned schema through the public API |
+| [Page geometry](features--page-geometry) | Letter/A4/custom pages, margins, type size and ink fitting |
+| [Document information](features--document-information) | Optional safe PDF Title, Producer and explicit CreationDate |
+| [Streaming I/O](features--streaming-io) | Short reads, callback ownership, accepted bytes and latched failures |
+| [Atomic output](features--atomic-output) | Temporary files, fsync, rename and preserved destinations |
+| [Resource limits](features--resource-limits) | Fixed state, quotas, xref ceiling and synthetic RSS gates |
+| [Packaging](features--packaging) | Installed C/C++ use, CMake/pkg-config, zlib and additive ABI |
 
-For how these features are implemented, see the [systems pages](systems); for the public contract they are built on, see the [API](api).
+Word wrapping belongs to [Layout and fonts](systems--layout-and-fonts): words break at spaces/tabs, long words use a bounded code-point fallback, and the pending word shares the existing line buffer. There is no table layout, XSL-FO, shaping engine, UTF-16 XML input or automatic mapping for unknown business schemas.
+
+## Key source files
+
+| File | Role |
+| --- | --- |
+| `include/ki_xml_pdf.h` | Public feature/configuration contract |
+| `src/main.c` | CLI exposure |
+| `src/convert.c`, `src/report.c` | Built-in profiles, dispatch and I/O/publication |
+| `src/geometry.c`, `src/info.c` | Geometry and document-information validation |
+
+Start with [Getting started](overview--getting-started), [C API](api--c-api) or [Configuration](reference--configuration).
